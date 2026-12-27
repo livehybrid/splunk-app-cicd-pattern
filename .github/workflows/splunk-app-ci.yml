@@ -91,7 +91,7 @@ jobs:
   appinspect:
     name: quality-appinspect
     needs: package
-    uses: livehybrid/deploy-splunk-app-action/.github/workflows/appinspect-cli.yml@main
+    uses: livehybrid/deploy-splunk-app-action/.github/workflows/appinspect-cli.yml@v1
     with:
       # `cloud` answers "will it run on Splunk Cloud?".
       # `future` answers "what is about to break?". That is the tag people miss.
@@ -107,7 +107,7 @@ jobs:
     name: quality-appinspect-api
     if: vars.APPINSPECT_API == 'true'
     needs: appinspect
-    uses: livehybrid/deploy-splunk-app-action/.github/workflows/appinspect-api.yml@main
+    uses: livehybrid/deploy-splunk-app-action/.github/workflows/appinspect-api.yml@v1
     secrets:
       splunkbase_username: ${{ secrets.SPLUNKBASE_USERNAME }}
       splunkbase_password: ${{ secrets.SPLUNKBASE_PASSWORD }}
@@ -117,7 +117,7 @@ jobs:
     permissions:
       contents: write
     needs: appinspect
-    uses: livehybrid/deploy-splunk-app-action/.github/workflows/publish.yml@main
+    uses: livehybrid/deploy-splunk-app-action/.github/workflows/publish.yml@v1
 
   # Splunkbase. Opt-in, and only on a v*.*.* tag after the GitHub release AND
   # the AppInspect API leg have passed (so APPINSPECT_API must be on too).
@@ -132,7 +132,7 @@ jobs:
       - quality-appinspect-api
     permissions:
       contents: read
-    uses: livehybrid/deploy-splunk-app-action/.github/workflows/publish-splunkbase.yml@main
+    uses: livehybrid/deploy-splunk-app-action/.github/workflows/publish-splunkbase.yml@v1
     with:
       app_id: ${{ vars.SPLUNKBASE_APP_ID }}
       # Claim only the Splunk versions you actually test against.
