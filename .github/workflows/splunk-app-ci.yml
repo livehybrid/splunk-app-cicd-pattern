@@ -43,7 +43,7 @@ jobs:
         uses: actions/setup-python@v7
         with:
           # Pin it. A platform Python bump should be a decision, not a surprise.
-          python-version: "3.11"
+          python-version: "3.13"
 
       - name: Determine version
         id: version

@@ -104,9 +104,12 @@ Four things that cost everyone a red build once:
   move before it reaches a customer.
 - **AppInspect rejects group-writable files.** 775 and 664 fail the check. The
   build normalises to 755 for directories and 644 for files before packaging.
-- **Pin your Python.** The build pins the runner to 3.11 and
-  `package/default/commands.conf` pins `python.version = python3`. A platform
-  bump should be a decision, not a surprise.
+- **Pin your Python.** The build pins the runner to 3.13,
+  `globalConfig.json` sets `supportedPythonVersion` to 3.13 (ucc-gen writes it
+  into the REST handler as `python.required`) and
+  `package/default/commands.conf` sets `python.version = python3` and
+  `python.required = 3.13`. AppInspect rejects a missing `python.required` and
+  rejects 3.9. A platform bump should be a decision, not a surprise.
 - **Gate publishing on a tag.** The release job is conditioned on
   `refs/tags/v*`, so a stray commit to a branch cannot ship an add-on.
 - **`ucc-gen build` rewrites `globalConfig.json` in place**, stamping in the
