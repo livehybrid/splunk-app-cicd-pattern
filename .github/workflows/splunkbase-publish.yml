@@ -20,7 +20,7 @@ jobs:
   publish:
     permissions:
       contents: read
-    uses: livehybrid/deploy-splunk-app-action/.github/workflows/publish-splunkbase.yml@main
+    uses: livehybrid/deploy-splunk-app-action/.github/workflows/publish-splunkbase.yml@v1
     with:
       app_id: ${{ vars.SPLUNKBASE_APP_ID }}
       splunk_versions: "10.6,10.4,10.2,10.0,9.4"
