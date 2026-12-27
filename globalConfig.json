@@ -6,7 +6,7 @@
         "displayName": "Splunk App CI/CD Pattern",
         "schemaVersion": "0.0.10",
         "supportedPythonVersion": [
-            "3.9"
+            "3.13"
         ]
     },
     "pages": {
